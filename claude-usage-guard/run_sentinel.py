@@ -368,7 +368,8 @@ class Sentinel:
             return True
         try:
             last = _last_activity(transcripts.run_dir(self.session_dir, rid))
-            models = sorted(transcripts.resume_models(self.session_dir, rid)) or None
+            models = sorted(transcripts.resume_models(self.session_dir, rid)
+                            or transcripts.run_models(self.session_dir, rid)) or None
             return any(scopes.applies(name, models) and float(ep["started_at"]) <= last
                        and not (isinstance(ep.get("resets_at"), (int, float)) and now >= float(ep["resets_at"]))
                        for name, ep in scopes.load_episodes().items())

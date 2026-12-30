@@ -503,16 +503,20 @@ def unfinished_agents(session_dir, run_id: str) -> list:
 
 def resume_models(session_dir, run_id: str) -> set:
     """Models a resume of the run starts with: those of its unfinished agents (verify round 1, F1:
-    every pin of a script made an Opus build phase "Fable work"). Unknown - no unfinished agent, or
-    one whose model cannot be read - falls back to every model the run uses (run_models)."""
+    every pin of a script made an Opus build phase "Fable work"). An EMPTY set when the journal shows
+    steps and none is unfinished (the run stopped between two steps): finished steps come from the
+    resume cache, and the step to come is judged by its own model at its first tool call
+    (gate._admission). Unknown - no step in the journal, or an unfinished agent whose model cannot be
+    read - falls back to every model the run uses (run_models)."""
+    if not journal_sets(run_dir(session_dir, run_id))["started"]:
+        return run_models(session_dir, run_id)
     models = set()
-    unfinished = unfinished_agents(session_dir, run_id)
-    for _key, _aid, path in unfinished:
+    for _key, _aid, path in unfinished_agents(session_dir, run_id):
         m = agent_model(path)
         if not m:
             return run_models(session_dir, run_id)
         models.add(m)
-    return models or run_models(session_dir, run_id)
+    return models
 
 
 def tool_result_status(path, tool_use_id: str, tail_bytes: int = 262144) -> str | None:

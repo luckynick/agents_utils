@@ -545,7 +545,9 @@ the same wall - verification round 2).
    own: a run on the parent's model plus the run's **unfinished work** (the
    models of the agents a resume runs again - from their transcripts' `model`
    attachment, which names the model even of an agent that died before its
-   first turn - not every model its script pins), anything else on the
+   first turn - not every model its script pins; a run with nothing
+   unfinished adds no model, and its next step is judged by its own model
+   at its first tool call), anything else on the
    parent's model - `scopes.verdict()`, the one predicate the gate decides
    every call with, in the same switching mode. One run that cannot resume no
    longer holds back another that can (2026-10-11 07:11: wf39's Opus build
