@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+# working copies of a build in progress (claude-usage-guard: install_never_idle.py --swap)
+claude-usage-guard/scratch/
